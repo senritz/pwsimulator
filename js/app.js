@@ -359,11 +359,10 @@ function showFrame(f,i){
  let attacker=reflected?'용사의 반사 공격':(h.win===1?bossName():(partyNames[g.play.actors?.[i]]||'용사 파티'))+'의 공격'
  put(mid,'<small class="attack-source">'+attacker+(h.crit?'　<b class="crit-label '+damageElement+'">치명타!</b>':'')+(note?'　'+note:'')+'</small><div class="damage '+damageElement+(h.crit?' critical':'')+'"><b>0</b> <span></span></div><div class="damage-details"><b class="damage-label '+element+'">'+attackLabel+'</b><div class="damage-bonuses">'+tags.map(t=>'<small>'+t+'</small>').join('')+(h.critMultiplier===2?'<small class="critical-bonus">치명타 ×2</small>':'')+'</div></div>')
  let base=mid.querySelector('.damage b'),plus=mid.querySelector('.damage span'),criticalBonus=mid.querySelector('.critical-bonus')
- let kick=h.base>=200?12:8,attackKick=h.base>=200?8:5
+ let kick=h.base>=200?12:8
  let shake=(target,strength,duration)=>target.animate([0,-1,1,-.75,.6,-.4,.2,0].map(v=>({transform:'translateX('+v*strength+'px)'})),{duration:duration/db.speed,easing:'ease-out'})
  if(!h.crit){
   shake(side,kick,rules.hitShake)
-  shake($('s'+h.win),attackKick,rules.attackShake)
  }
  // Travel toward the side being hit. 800 ms at 1x, 400 ms at 2x.
  const offset=h.win===0?110:-110
